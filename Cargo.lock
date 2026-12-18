@@ -1100,8 +1100,20 @@ dependencies = [
 ]
 
 [[package]]
-name = "momentum-app"
-version = "1.0.1"
+name = "momentum-bt"
+version = "1.0.2"
+dependencies = [
+ "block2 0.6.2",
+ "dispatch2",
+ "objc2 0.6.5",
+ "objc2-core-foundation",
+ "objc2-foundation 0.3.2",
+ "objc2-io-bluetooth",
+]
+
+[[package]]
+name = "momentum-control"
+version = "1.0.2"
 dependencies = [
  "block2 0.6.2",
  "crossbeam-channel",
@@ -1119,20 +1131,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "momentum-bt"
-version = "1.0.1"
-dependencies = [
- "block2 0.6.2",
- "dispatch2",
- "objc2 0.6.5",
- "objc2-core-foundation",
- "objc2-foundation 0.3.2",
- "objc2-io-bluetooth",
-]
-
-[[package]]
 name = "momentum-protocol"
-version = "1.0.1"
+version = "1.0.2"
 
 [[package]]
 name = "moxcms"

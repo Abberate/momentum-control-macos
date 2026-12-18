@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the installer: dist/Momentum-App-<version>.dmg
+# Builds the installer: dist/MOMENTUM-Control-<version>.dmg
 # Universal app (Apple Silicon + Intel), Finder window with a drag-to-Applications
 # background and step-by-step instructions, bilingual read-me included.
 # Needs: rustup target add x86_64-apple-darwin aarch64-apple-darwin (and a logged-in GUI
@@ -8,11 +8,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 VERSION="$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)"
-NAME="Momentum App"
+NAME="MOMENTUM Control"
 APP="dist/$NAME.app"
 VOLNAME="$NAME $VERSION"
 README="Lisez-moi - Read me.txt"
-OUT="dist/Momentum-App-${VERSION}.dmg"
+OUT="dist/MOMENTUM-Control-${VERSION}.dmg"
 
 scripts/bundle.sh --universal
 
@@ -25,7 +25,7 @@ ln -s /Applications "$STAGE/Applications"
 cp packaging/LISEZ-MOI.txt "$STAGE/$README"
 
 # Background picture: rendered by the app (Retina 2x), 1x derived, combined into one TIFF.
-MOMENTUM_DMG_BG="$WORK/bg.png" "$APP/Contents/MacOS/momentum-app" >/dev/null 2>&1 || true
+MOMENTUM_DMG_BG="$WORK/bg.png" "$APP/Contents/MacOS/momentum-control" >/dev/null 2>&1 || true
 [[ -s "$WORK/bg.png" ]] || { echo "background rendering failed" >&2; exit 1; }
 W="$(sips -g pixelWidth "$WORK/bg.png" | awk '/pixelWidth/ {print $2}')"
 if [[ "$W" -ge 1520 ]]; then

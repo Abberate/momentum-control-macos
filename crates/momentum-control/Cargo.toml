@@ -1,13 +1,13 @@
 [package]
-name = "momentum-app"
-description = "Momentum App — unofficial macOS companion for the Sennheiser MOMENTUM 4"
+name = "momentum-control"
+description = "MOMENTUM Control — unofficial macOS companion for the Sennheiser MOMENTUM 4"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-default-run = "momentum-app"
+default-run = "momentum-control"
 
 [[bin]]
-name = "momentum-app"
+name = "momentum-control"
 path = "src/main.rs"
 
 [dependencies]

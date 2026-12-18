@@ -15,7 +15,7 @@ use super::{art, theme::DARK, theme::LIGHT};
 use crate::session::{Action, Notice, Phase, SessionHandle, Snapshot, Target};
 use momentum_protocol::NoiseMode;
 
-pub const APP_NAME: &str = "Momentum App";
+pub const APP_NAME: &str = "MOMENTUM Control";
 pub const HEADER_H: f32 = 64.0;
 pub const TABS_H: f32 = 56.0;
 /// Room for the window's traffic lights (the title bar is transparent).
@@ -55,7 +55,7 @@ pub enum ThemePref {
     Dark,
 }
 
-pub struct MomentumApp {
+pub struct MomentumControl {
     pub(super) icon: art::IconTextures,
     /// The status item is installed: closing the window hides it instead of quitting.
     menubar: bool,
@@ -103,7 +103,7 @@ fn parse_eq(s: &str) -> Option<[i8; 5]> {
     <[i8; 5]>::try_from(v.as_slice()).ok()
 }
 
-impl MomentumApp {
+impl MomentumControl {
     pub fn new(cc: &eframe::CreationContext<'_>, demo: bool) -> Self {
         theme::install_fonts(&cc.egui_ctx);
         let icon = art::load_icon(&cc.egui_ctx);
@@ -824,7 +824,7 @@ pub fn open_bluetooth_settings() {
     open_url("x-apple.systempreferences:com.apple.BluetoothSettings");
 }
 
-impl eframe::App for MomentumApp {
+impl eframe::App for MomentumControl {
     fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
         let now = ui.input(|i| i.time);
         set_lang(self.current_lang());

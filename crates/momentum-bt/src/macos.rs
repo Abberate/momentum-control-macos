@@ -68,7 +68,7 @@ struct Ivars {
 
 define_class!(
     #[unsafe(super(NSObject))]
-    #[name = "MomentumAppRfcommDelegate"]
+    #[name = "MomentumControlRfcommDelegate"]
     #[ivars = Ivars]
     struct RfcommDelegate;
 

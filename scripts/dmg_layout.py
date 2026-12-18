@@ -5,7 +5,7 @@ icon size, background picture and icon positions. Standard library only.
     dmg_layout.py <mount point> <app name>.app <read-me file name>
 
 The background must already be at <mount point>/.background/background.tiff.
-Icon centres match crates/momentum-app/src/ui/dmg_bg.rs (window content 760 x 570 points).
+Icon centres match crates/momentum-control/src/ui/dmg_bg.rs (window content 760 x 570 points).
 """
 
 import base64

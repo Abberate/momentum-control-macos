@@ -1,4 +1,4 @@
-MOMENTUM APP pour macOS — version 1.0.1
+MOMENTUM CONTROL pour macOS — version 1.0.2
 Application compagnon pour le casque Sennheiser MOMENTUM 4 Wireless.
 
 APPLICATION NON OFFICIELLE ET NON HOMOLOGUÉE : elle n'est ni développée, ni
@@ -9,6 +9,9 @@ Sennheiser electronic SE & Co. KG.
 COMPATIBILITÉ
 - macOS 11 Big Sur ou plus récent, Mac Apple Silicon et Intel.
 - Testée avec un MOMENTUM 4 Wireless (firmware 3.38.3).
+
+NOUVEAU DANS LA 1.0.2
+- L'app s'appelle désormais MOMENTUM Control (anciennement Momentum App).
 
 NOUVEAU DANS LA 1.0.1
 - Nouvelle interface inspirée de l'app Smart Control de Sennheiser :
@@ -35,7 +38,7 @@ CE QUE FAIT L'APP
   et sombre.
 
 INSTALLATION
-1. Glissez « Momentum App » sur le dossier « Applications ».
+1. Glissez « MOMENTUM Control » sur le dossier « Applications ».
 2. Ouvrez l'app depuis le Launchpad ou le dossier Applications.
 3. Au premier lancement, macOS peut bloquer l'app (elle n'est pas signée
    par un développeur Apple identifié). Dans ce cas : Réglages Système >
@@ -56,7 +59,7 @@ CRÉDITS
 
 -----------------------------------------------------------------------
 
-MOMENTUM APP for macOS — version 1.0.1
+MOMENTUM CONTROL for macOS — version 1.0.2
 Companion app for the Sennheiser MOMENTUM 4 Wireless headphones.
 
 UNOFFICIAL, NON-CERTIFIED APP: not made, affiliated with, endorsed or
@@ -66,6 +69,9 @@ certified by Sennheiser or Sonova. Use at your own risk. "Sennheiser" and
 COMPATIBILITY
 - macOS 11 Big Sur or later, Apple Silicon and Intel Macs.
 - Tested with a MOMENTUM 4 Wireless (firmware 3.38.3).
+
+NEW IN 1.0.2
+- The app is now called MOMENTUM Control (formerly Momentum App).
 
 NEW IN 1.0.1
 - New interface inspired by Sennheiser's Smart Control app: light grey
@@ -88,7 +94,7 @@ WHAT IT DOES
 - 5 languages (English, French, Spanish, German, Italian), light and dark.
 
 INSTALL
-1. Drag "Momentum App" onto the "Applications" folder.
+1. Drag "MOMENTUM Control" onto the "Applications" folder.
 2. Open the app from Launchpad or the Applications folder.
 3. On first launch macOS may block the app (it isn't signed by an
    identified Apple developer). If so: System Settings > Privacy &

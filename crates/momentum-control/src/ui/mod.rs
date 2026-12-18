@@ -6,7 +6,7 @@ mod pages;
 pub mod theme;
 mod widgets;
 
-pub use app::{APP_NAME, MENU_ACCENT, MomentumApp, menu_model};
+pub use app::{APP_NAME, MENU_ACCENT, MomentumControl, menu_model};
 
 /// Applies the saved/system language outside the window (offscreen renders).
 pub fn use_language(code: Option<&str>) {

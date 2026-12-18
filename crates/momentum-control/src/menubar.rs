@@ -482,7 +482,7 @@ mod imp {
     define_class!(
         #[unsafe(super(NSView))]
         #[thread_kind = MainThreadOnly]
-        #[name = "MomentumAppPanelView"]
+        #[name = "MomentumControlPanelView"]
         #[ivars = ViewIvars]
         struct PanelView;
 
@@ -609,7 +609,7 @@ mod imp {
     define_class!(
         #[unsafe(super(NSObject))]
         #[thread_kind = MainThreadOnly]
-        #[name = "MomentumAppMenuBarTarget"]
+        #[name = "MomentumControlMenuBarTarget"]
         #[ivars = Ivars]
         struct Target;
 

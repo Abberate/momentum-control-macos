@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Momentum App icon: original artwork (no brand logo). Text set in Inter (OFL). -->
+<!-- MOMENTUM Control icon: original artwork (no brand logo). Text set in Inter (OFL). -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
  <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#232326"/><stop offset="1" stop-color="#09090A"/></linearGradient>
@@ -48,5 +48,5 @@
  <rect x="276" y="462" width="124" height="180" rx="60" fill="url(#cup)" stroke="url(#metal)" stroke-width="12"/>
  <rect x="624" y="462" width="124" height="180" rx="60" fill="url(#cup)" stroke="url(#metal)" stroke-width="12"/>
  <text x="512" y="770" text-anchor="middle" font-family="Inter" font-weight="600" font-size="72" letter-spacing="8" fill="#F4F4F6">MOMENTUM</text>
- <text x="512" y="828" text-anchor="middle" font-family="Inter" font-weight="500" font-size="34" letter-spacing="20" fill="#2FA8F0">APP</text>
+ <text x="512" y="828" text-anchor="middle" font-family="Inter" font-weight="500" font-size="34" letter-spacing="14" fill="#2FA8F0">CONTROL</text>
 </svg>

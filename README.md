@@ -1,4 +1,4 @@
-# Momentum App for macOS (unofficial) — v1.0.1
+# MOMENTUM Control for macOS (unofficial) — v1.0.2
 
 A native macOS companion for the **Sennheiser MOMENTUM 4 Wireless**. Its design follows Sennheiser's own Smart Control app (light grey ground and white cards, Sennheiser blue, line icons, the noise control wave, a vertical-slider equalizer), redrawn for the Mac. Written in Rust (egui), it talks to the headphones directly over Bluetooth.
 
@@ -28,7 +28,7 @@ A native macOS companion for the **Sennheiser MOMENTUM 4 Wireless**. Its design 
 
 ## Install
 
-Download `Momentum-App-1.0.1.dmg`, open it and drag *Momentum App* onto *Applications*. The app is not signed by an identified Apple developer: on first launch, use *System Settings > Privacy & Security > Open Anyway*. Allow Bluetooth access when asked.
+Download `MOMENTUM-Control-1.0.2.dmg`, open it and drag *MOMENTUM Control* onto *Applications*. The app is not signed by an identified Apple developer: on first launch, use *System Settings > Privacy & Security > Open Anyway*. Allow Bluetooth access when asked.
 
 Connect the headphones to the Mac as an audio device first (System Settings > Bluetooth), then pick them in the app. The headphones accept two control apps at a time; if the app keeps waiting, close Smart Control on your phone.
 
@@ -40,15 +40,15 @@ The MOMENTUM 4 speaks Qualcomm **GAIA v3** over an RFCOMM channel (service `a212
 crates/
   momentum-protocol/  GAIA framing, command table, device state, requests (tested on captures)
   momentum-bt/        macOS IOBluetooth RFCOMM transport
-  momentum-app/       the egui app, its session engine and the menu bar panel
+  momentum-control/       the egui app, its session engine and the menu bar panel
 packaging/            Info.plist, icon, read-me shipped in the installer
 scripts/              bundle.sh, make_dmg.sh, dmg_layout.py
 ```
 
 ```sh
-cargo run -p momentum-app -- --demo          # try the UI without headphones
+cargo run -p momentum-control -- --demo          # try the UI without headphones
 cargo test --workspace
-scripts/make_dmg.sh                          # dist/Momentum-App-<version>.dmg (universal)
+scripts/make_dmg.sh                          # dist/MOMENTUM-Control-<version>.dmg (universal)
 cargo run -p momentum-bt --example probe     # list paired devices and their RFCOMM services
 ```
 

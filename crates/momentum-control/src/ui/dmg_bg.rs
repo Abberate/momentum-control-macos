@@ -44,7 +44,7 @@ impl eframe::App for DmgBackground {
         let cx = SIZE[0] / 2.0;
 
         // Title with the app mark, version line.
-        let title = p.layout_no_wrap("Momentum App".into(), theme::semibold(26.0), pl.text);
+        let title = p.layout_no_wrap("MOMENTUM Control".into(), theme::semibold(26.0), pl.text);
         let total = 34.0 + 12.0 + title.size().x;
         let left = cx - total / 2.0;
         art::draw_icon(
@@ -88,8 +88,8 @@ impl eframe::App for DmgBackground {
         // Numbered steps, French then English (the read-me icon sits on the right).
         let steps = [
             (
-                "Glissez Momentum App sur le dossier Applications",
-                "Drag Momentum App onto the Applications folder",
+                "Glissez MOMENTUM Control sur le dossier Applications",
+                "Drag MOMENTUM Control onto the Applications folder",
             ),
             (
                 "1er lancement : Réglages > Confidentialité et sécurité > Ouvrir quand même",

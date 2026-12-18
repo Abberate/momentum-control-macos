@@ -4,7 +4,7 @@
 use egui::{Align2, Color32, CornerRadius, Id, Painter, Pos2, Rect, Sense, Shape, Stroke, StrokeKind, Ui, pos2, vec2};
 use momentum_protocol::{AntiWind, AudioMode, Charge, NoiseMode, codec_name, presets};
 
-use super::app::{Modal, MomentumApp, ThemePref, open_bluetooth_settings};
+use super::app::{Modal, MomentumControl, ThemePref, open_bluetooth_settings};
 use super::art;
 use super::i18n::{Lang, T, preset_name, t};
 use super::theme::{self, pal};
@@ -120,7 +120,7 @@ fn eq_handle(p: &Painter, c: Pos2, active: bool, live: bool) {
     }
 }
 
-impl MomentumApp {
+impl MomentumControl {
     // ---------------------------------------------------------------------------------
     // shared pieces
     // ---------------------------------------------------------------------------------

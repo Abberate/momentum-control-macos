@@ -341,8 +341,8 @@ strings! {
     Preset => ["Preset", "Préréglage", "Preajuste", "Voreinstellung", "Preimpostazione"],
 
     // ---- menu bar ------------------------------------------------------------------
-    MenuOpen => ["Open Momentum App", "Ouvrir Momentum App", "Abrir Momentum App", "Momentum App öffnen", "Apri Momentum App"],
-    MenuQuit => ["Quit Momentum App", "Quitter Momentum App", "Salir de Momentum App", "Momentum App beenden", "Esci da Momentum App"],
+    MenuOpen => ["Open MOMENTUM Control", "Ouvrir MOMENTUM Control", "Abrir MOMENTUM Control", "MOMENTUM Control öffnen", "Apri MOMENTUM Control"],
+    MenuQuit => ["Quit MOMENTUM Control", "Quitter MOMENTUM Control", "Salir de MOMENTUM Control", "MOMENTUM Control beenden", "Esci da MOMENTUM Control"],
     MenuNoDevice => ["No headphones connected", "Aucun casque connecté", "Ningún auricular conectado", "Keine Kopfhörer verbunden", "Nessuna cuffia connessa"],
 }
 
