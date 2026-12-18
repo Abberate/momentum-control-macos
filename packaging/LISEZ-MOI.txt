@@ -1,0 +1,96 @@
+MOMENTUM APP pour macOS — version 1.0.0
+Application compagnon pour le casque Sennheiser MOMENTUM 4 Wireless.
+
+APPLICATION NON OFFICIELLE ET NON HOMOLOGUÉE : elle n'est ni développée, ni
+affiliée, ni approuvée, ni certifiée par Sennheiser ou Sonova. Utilisation
+à vos risques. « Sennheiser » et « MOMENTUM » sont des marques de
+Sennheiser electronic SE & Co. KG.
+
+COMPATIBILITÉ
+- macOS 11 Big Sur ou plus récent, Mac Apple Silicon et Intel.
+- Testée avec un MOMENTUM 4 Wireless (firmware 3.38.3).
+
+CE QUE FAIT L'APP
+- Batterie, charge et autonomie estimée.
+- Contrôle du bruit : adaptatif, sur mesure (curseur entre réduction de
+  bruit et transparence) ou désactivé, et anti-vent (désactivé, maximal,
+  auto).
+- Son : mode Neutre, Égaliseur ou Podcast, courbe sur 5 bandes (±6 dB),
+  préréglages et basses renforcées.
+- Réglages du casque : détection du port, pause intelligente, commandes
+  tactiles, arrêt automatique, décrochage automatique, appels confort,
+  retour de voix.
+- Informations : modèle, firmware, codec audio, numéro de série, adresse.
+- Barre des menus : fermer la fenêtre ne quitte pas l'app. Un clic sur son
+  icône ouvre un panneau avec la batterie, le contrôle du bruit et les
+  basses renforcées. « Ouvrir » ramène la fenêtre, « Quitter » (ou ⌘Q)
+  ferme l'app.
+- 5 langues (français, anglais, espagnol, allemand, italien), mode clair
+  et sombre.
+
+INSTALLATION
+1. Glissez « Momentum App » sur le dossier « Applications ».
+2. Ouvrez l'app depuis le Launchpad ou le dossier Applications.
+3. Au premier lancement, macOS peut bloquer l'app (elle n'est pas signée
+   par un développeur Apple identifié). Dans ce cas : Réglages Système >
+   Confidentialité et sécurité > « Ouvrir quand même ».
+4. Autorisez l'accès Bluetooth quand macOS le demande.
+
+UTILISATION
+- Connectez d'abord le casque au Mac comme appareil audio (Réglages
+  Système > Bluetooth), puis choisissez-le dans l'app.
+- Le casque accepte deux apps de contrôle à la fois. Si l'app reste en
+  attente, fermez Smart Control sur votre téléphone.
+
+CRÉDITS
+- Commandes issues du travail de la communauté sur le protocole GAIA de
+  Qualcomm : hushd, momentumctl, sennheiser-control, omarchy-momentum4 et
+  Gadgetbridge. Merci !
+- Licence : GPL-3.0-or-later. Police Poppins : SIL Open Font License.
+
+-----------------------------------------------------------------------
+
+MOMENTUM APP for macOS — version 1.0.0
+Companion app for the Sennheiser MOMENTUM 4 Wireless headphones.
+
+UNOFFICIAL, NON-CERTIFIED APP: not made, affiliated with, endorsed or
+certified by Sennheiser or Sonova. Use at your own risk. "Sennheiser" and
+"MOMENTUM" are trademarks of Sennheiser electronic SE & Co. KG.
+
+COMPATIBILITY
+- macOS 11 Big Sur or later, Apple Silicon and Intel Macs.
+- Tested with a MOMENTUM 4 Wireless (firmware 3.38.3).
+
+WHAT IT DOES
+- Battery, charging and estimated listening time.
+- Noise control: adaptive, custom (a slider between noise cancelling and
+  transparency) or off, plus wind reduction (off, maximum, auto).
+- Sound: Neutral, Equalizer or Podcast mode, a 5-band curve (±6 dB),
+  presets and Bass Boost.
+- Headphone settings: on-head detection, Smart Pause, touch controls, auto
+  power off, auto-answer calls, Comfort Call, sidetone.
+- Details: model, firmware, audio codec, serial number, address.
+- Menu bar: closing the window doesn't quit the app. Clicking its icon
+  opens a panel with the battery, noise control and Bass Boost. "Open"
+  brings the window back, "Quit" (or ⌘Q) quits.
+- 5 languages (English, French, Spanish, German, Italian), light and dark.
+
+INSTALL
+1. Drag "Momentum App" onto the "Applications" folder.
+2. Open the app from Launchpad or the Applications folder.
+3. On first launch macOS may block the app (it isn't signed by an
+   identified Apple developer). If so: System Settings > Privacy &
+   Security > "Open Anyway".
+4. Allow Bluetooth access when macOS asks.
+
+USE
+- First connect the headphones to the Mac as an audio device (System
+  Settings > Bluetooth), then pick them in the app.
+- The headphones accept two control apps at a time. If the app keeps
+  waiting, close Smart Control on your phone.
+
+CREDITS
+- Commands from the community's work on Qualcomm's GAIA protocol: hushd,
+  momentumctl, sennheiser-control, omarchy-momentum4 and Gadgetbridge.
+  Thank you!
+- Licence: GPL-3.0-or-later. Poppins font: SIL Open Font License.

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Momentum App icon: original artwork (no brand logo). Text set in Poppins (OFL). -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+ <defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#2C2723"/><stop offset="1" stop-color="#0E0C0B"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.42" r="0.5">
+   <stop offset="0" stop-color="#C77A48" stop-opacity="0.34"/><stop offset="0.6" stop-color="#C77A48" stop-opacity="0.06"/><stop offset="1" stop-color="#C77A48" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+   <stop offset="0" stop-color="#F3D9BE"/><stop offset="0.45" stop-color="#D79A6C"/><stop offset="1" stop-color="#9A5530"/>
+  </linearGradient>
+  <linearGradient id="cup" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#2B2622"/><stop offset="1" stop-color="#141210"/>
+  </linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+ </defs>
+ <g clip-path="url(#tile)">
+  <rect x="100" y="100" width="824" height="824" fill="url(#bg)"/>
+  <rect x="100" y="100" width="824" height="824" fill="url(#glow)"/>
+  <rect x="100" y="100" width="824" height="420" fill="url(#sheen)"/>
+ </g>
+ <!-- headband -->
+ <path d="M 318 512 C 318 320 400 236 512 236 C 624 236 706 320 706 512" fill="none" stroke="url(#metal)" stroke-width="40" stroke-linecap="round"/>
+ <path d="M 352 470 C 360 334 426 276 512 276 C 598 276 664 334 672 470" fill="none" stroke="#120F0D" stroke-opacity="0.55" stroke-width="10" stroke-linecap="round"/>
+ <!-- ear cups -->
+ <g>
+  <rect x="262" y="452" width="130" height="190" rx="62" fill="url(#cup)" stroke="url(#metal)" stroke-width="14"/>
+  <rect x="632" y="452" width="130" height="190" rx="62" fill="url(#cup)" stroke="url(#metal)" stroke-width="14"/>
+  <rect x="300" y="498" width="54" height="98" rx="27" fill="none" stroke="#D79A6C" stroke-opacity="0.55" stroke-width="6"/>
+  <rect x="670" y="498" width="54" height="98" rx="27" fill="none" stroke="#D79A6C" stroke-opacity="0.55" stroke-width="6"/>
+ </g>
+ <text x="512" y="758" text-anchor="middle" font-family="Poppins" font-weight="600" font-size="70" letter-spacing="9" fill="#F1DCC6">MOMENTUM</text>
+ <text x="512" y="818" text-anchor="middle" font-family="Poppins" font-weight="500" font-size="34" letter-spacing="22" fill="#C99470">APP</text>
+</svg>

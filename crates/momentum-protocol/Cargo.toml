@@ -1,0 +1,8 @@
+[package]
+name = "momentum-protocol"
+description = "Qualcomm GAIA v3 framing and the Sennheiser MOMENTUM 4 commands"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]

@@ -1,0 +1,28 @@
+[package]
+name = "momentum-app"
+description = "Momentum App — unofficial macOS companion for the Sennheiser MOMENTUM 4"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+default-run = "momentum-app"
+
+[[bin]]
+name = "momentum-app"
+path = "src/main.rs"
+
+[dependencies]
+momentum-protocol.workspace = true
+momentum-bt.workspace = true
+eframe = { version = "0.37", default-features = false, features = ["glow", "default_fonts", "persistence"] }
+egui = "0.37"
+image = { version = "0.25", default-features = false, features = ["png"] }
+env_logger = { version = "0.11", default-features = false, features = ["auto-color", "humantime"] }
+log = "0.4"
+crossbeam-channel = "0.5"
+serde = { version = "1", features = ["derive"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = { workspace = true }
+objc2-foundation = { workspace = true, features = ["NSLocale", "NSArray", "NSString", "NSData", "NSGeometry", "NSDictionary", "NSTimer", "NSDate", "NSNotification", "NSAffineTransform", "NSObject", "NSRunLoop"] }
+block2 = { workspace = true }
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSWindow", "NSMenu", "NSMenuItem", "NSStatusBar", "NSStatusItem", "NSStatusBarButton", "NSButton", "NSControl", "NSView", "NSCell", "NSImage", "NSRunningApplication", "NSPopover", "NSViewController", "NSTrackingArea", "NSEvent", "NSColor", "NSFont", "NSFontDescriptor", "NSBezierPath", "NSGraphics", "NSGraphicsContext", "NSStringDrawing", "NSAttributedString", "NSAppearance", "NSImageRep", "NSBitmapImageRep", "NSPanel", "NSAffineTransform", "block2", "objc2-core-foundation"] }
