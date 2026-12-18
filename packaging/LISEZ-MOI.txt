@@ -1,4 +1,4 @@
-MOMENTUM APP pour macOS — version 1.0.0
+MOMENTUM APP pour macOS — version 1.0.1
 Application compagnon pour le casque Sennheiser MOMENTUM 4 Wireless.
 
 APPLICATION NON OFFICIELLE ET NON HOMOLOGUÉE : elle n'est ni développée, ni
@@ -9,6 +9,12 @@ Sennheiser electronic SE & Co. KG.
 COMPATIBILITÉ
 - macOS 11 Big Sur ou plus récent, Mac Apple Silicon et Intel.
 - Testée avec un MOMENTUM 4 Wireless (firmware 3.38.3).
+
+NOUVEAU DANS LA 1.0.1
+- Nouvelle interface inspirée de l'app Smart Control de Sennheiser :
+  fond gris clair et cartes blanches (ou noir et graphite en mode
+  sombre), bleu Sennheiser, police Inter, icônes au trait, onde du
+  contrôle du bruit, égaliseur à curseurs verticaux, nouvelle icône.
 
 CE QUE FAIT L'APP
 - Batterie, charge et autonomie estimée.
@@ -46,11 +52,11 @@ CRÉDITS
 - Commandes issues du travail de la communauté sur le protocole GAIA de
   Qualcomm : hushd, momentumctl, sennheiser-control, omarchy-momentum4 et
   Gadgetbridge. Merci !
-- Licence : GPL-3.0-or-later. Police Poppins : SIL Open Font License.
+- Licence : GPL-3.0-or-later. Police Inter : SIL Open Font License.
 
 -----------------------------------------------------------------------
 
-MOMENTUM APP for macOS — version 1.0.0
+MOMENTUM APP for macOS — version 1.0.1
 Companion app for the Sennheiser MOMENTUM 4 Wireless headphones.
 
 UNOFFICIAL, NON-CERTIFIED APP: not made, affiliated with, endorsed or
@@ -60,6 +66,12 @@ certified by Sennheiser or Sonova. Use at your own risk. "Sennheiser" and
 COMPATIBILITY
 - macOS 11 Big Sur or later, Apple Silicon and Intel Macs.
 - Tested with a MOMENTUM 4 Wireless (firmware 3.38.3).
+
+NEW IN 1.0.1
+- New interface inspired by Sennheiser's Smart Control app: light grey
+  ground and white cards (black and graphite in dark mode), Sennheiser
+  blue, the Inter typeface, line icons, the noise control wave, a
+  vertical-slider equalizer and a new icon.
 
 WHAT IT DOES
 - Battery, charging and estimated listening time.
@@ -93,4 +105,4 @@ CREDITS
 - Commands from the community's work on Qualcomm's GAIA protocol: hushd,
   momentumctl, sennheiser-control, omarchy-momentum4 and Gadgetbridge.
   Thank you!
-- Licence: GPL-3.0-or-later. Poppins font: SIL Open Font License.
+- Licence: GPL-3.0-or-later. Inter font: SIL Open Font License.

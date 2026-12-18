@@ -75,8 +75,8 @@ macro_rules! strings {
 
 strings! {
     // ---- navigation ----------------------------------------------------------------
-    TabControls => ["Controls", "Contrôle", "Control", "Steuerung", "Controlli"],
-    TabSound => ["Sound", "Son", "Sonido", "Klang", "Suono"],
+    TabControls => ["My headphones", "Mon casque", "Mis auriculares", "Meine Kopfhörer", "Le mie cuffie"],
+    TabSound => ["Equalizer", "Égaliseur", "Ecualizador", "Equalizer", "Equalizzatore"],
     TabSettings => ["Settings", "Réglages", "Ajustes", "Einstellungen", "Impostazioni"],
     Unofficial => ["Unofficial", "Non officielle", "No oficial", "Inoffiziell", "Non ufficiale"],
 
@@ -165,8 +165,6 @@ strings! {
         "Keine Verarbeitung: der natürlichste Klang und die längste Akkulaufzeit.",
         "Nessuna elaborazione: il suono più naturale e la massima autonomia.",
     ],
-    SliderAnc => ["Noise cancelling", "Réduction de bruit", "Cancelación de ruido", "Geräuschunterdrückung", "Cancellazione"],
-    SliderTransparency => ["Transparency", "Transparence", "Transparencia", "Transparenz", "Trasparenza"],
     AntiWind => ["Wind reduction", "Anti-vent", "Reducción de viento", "Windgeräuschreduzierung", "Riduzione del vento"],
     WindOff => ["Off", "Désactivé", "No", "Aus", "No"],
     WindMax => ["Maximum", "Maximal", "Máximo", "Maximal", "Massimo"],
@@ -176,33 +174,9 @@ strings! {
     PanelTransparency => ["Transparency", "Transparence", "Transparencia", "Transparenz", "Trasparenza"],
 
     // ---- sound ---------------------------------------------------------------------
-    SoundMode => ["Sound mode", "Mode audio", "Modo de sonido", "Klangmodus", "Modalità audio"],
     AudioNeutral => ["Neutral", "Neutre", "Neutro", "Neutral", "Neutro"],
     AudioEqualizer => ["Equalizer", "Égaliseur", "Ecualizador", "Equalizer", "Equalizzatore"],
     AudioPodcast => ["Podcast", "Podcast", "Pódcast", "Podcast", "Podcast"],
-    DescNeutral => [
-        "Sennheiser's tuning, untouched. The equalizer is set aside.",
-        "Le réglage d'origine de Sennheiser, intact. L'égaliseur est mis de côté.",
-        "El ajuste original de Sennheiser, intacto. El ecualizador queda en pausa.",
-        "Die Abstimmung von Sennheiser, unverändert. Der Equalizer ist aus.",
-        "La taratura originale Sennheiser, intatta. L'equalizzatore è escluso.",
-    ],
-    DescEqualizer => [
-        "Your curve below shapes the sound.",
-        "Votre courbe ci-dessous façonne le son.",
-        "Tu curva de abajo da forma al sonido.",
-        "Deine Kurve unten formt den Klang.",
-        "La tua curva qui sotto modella il suono.",
-    ],
-    DescPodcast => [
-        "Voices up front, for podcasts, audiobooks and videos.",
-        "Les voix en avant, pour les podcasts, livres audio et vidéos.",
-        "Las voces delante, para pódcasts, audiolibros y vídeos.",
-        "Stimmen im Vordergrund, für Podcasts, Hörbücher und Videos.",
-        "Voci in primo piano, per podcast, audiolibri e video.",
-    ],
-    YourCurve => ["Your curve", "Votre courbe", "Tu curva", "Deine Kurve", "La tua curva"],
-    Presets => ["Presets", "Préréglages", "Preajustes", "Voreinstellungen", "Preimpostazioni"],
     Custom => ["Custom", "Personnalisé", "Personalizado", "Benutzerdefiniert", "Personalizzato"],
     CustomHint => [
         "Drag a point up or down (±6 dB). Changes are sent to the headphones right away and switch them to Equalizer mode.",
@@ -212,13 +186,6 @@ strings! {
         "Trascina un punto in alto o in basso (±6 dB). Le modifiche partono subito e attivano la modalità Equalizzatore.",
     ],
     Reset => ["Reset", "Réinitialiser", "Restablecer", "Zurücksetzen", "Ripristina"],
-    EqSubtitle => [
-        "A starting point you can refine with the curve.",
-        "Un point de départ à affiner avec la courbe.",
-        "Un punto de partida para afinar con la curva.",
-        "Ein Ausgangspunkt, den du mit der Kurve verfeinern kannst.",
-        "Un punto di partenza da rifinire con la curva.",
-    ],
     BassBoost => ["Bass Boost", "Basses renforcées", "Graves potenciados", "Bass Boost", "Bassi potenziati"],
     BassBoostDesc => [
         "Adds weight to the low end, on top of your curve.",
@@ -347,6 +314,31 @@ strings! {
         "Le cuffie non hanno confermato la modifica.",
     ],
     Lost => ["Connection lost. Reconnecting…", "Connexion perdue. Reconnexion…", "Conexión perdida. Reconectando…", "Verbindung verloren. Neu verbinden…", "Connessione persa. Riconnessione…"],
+
+    // ---- Smart Control style headings ------------------------------------------------
+    NoiseControlSub => ["Control the ambient sound.", "Contrôlez le son ambiant.", "Controla el sonido ambiente.", "Steuere die Umgebungsgeräusche.", "Controlla il suono ambientale."],
+    AntiWindSub => [
+        "Reduces wind noise while noise cancelling.",
+        "Réduit le bruit du vent avec la réduction de bruit.",
+        "Reduce el ruido del viento con la cancelación.",
+        "Reduziert Windgeräusche bei Geräuschunterdrückung.",
+        "Riduce il rumore del vento con la cancellazione.",
+    ],
+    MySound => ["My sound", "Mon son", "Mi sonido", "Mein Klang", "Il mio suono"],
+    MySoundSub => ["Personalize your sound.", "Personnalisez votre son.", "Personaliza tu sonido.", "Personalisiere deinen Klang.", "Personalizza il tuo suono."],
+    BandBass => ["Bass", "Graves", "Graves", "Bass", "Bassi"],
+    BandMid => ["Mid", "Médiums", "Medios", "Mitten", "Medi"],
+    BandTreble => ["Treble", "Aigus", "Agudos", "Höhen", "Alti"],
+    AncPct => ["ANC {n} %", "ANC {n} %", "ANC {n} %", "ANC {n} %", "ANC {n} %"],
+    TransparencyPct => ["Transparency {n} %", "Transparence {n} %", "Transparencia {n} %", "Transparenz {n} %", "Trasparenza {n} %"],
+    EqModeHint => [
+        "Sound mode: {mode}. Editing the curve switches to Equalizer.",
+        "Mode audio : {mode}. Modifier la courbe passe en mode Égaliseur.",
+        "Modo de sonido: {mode}. Editar la curva activa el modo Ecualizador.",
+        "Klangmodus: {mode}. Wenn du die Kurve änderst, wird der Equalizer aktiv.",
+        "Modalità audio: {mode}. Modificare la curva attiva la modalità Equalizzatore.",
+    ],
+    Preset => ["Preset", "Préréglage", "Preajuste", "Voreinstellung", "Preimpostazione"],
 
     // ---- menu bar ------------------------------------------------------------------
     MenuOpen => ["Open Momentum App", "Ouvrir Momentum App", "Abrir Momentum App", "Momentum App öffnen", "Apri Momentum App"],

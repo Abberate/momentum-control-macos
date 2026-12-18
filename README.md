@@ -1,16 +1,16 @@
-# Momentum App for macOS (unofficial) — v1.0.0
+# Momentum App for macOS (unofficial) — v1.0.1
 
-A native macOS companion for the **Sennheiser MOMENTUM 4 Wireless**, in the spirit of Sennheiser's Smart Control phone app. Written in Rust (egui), it talks to the headphones directly over Bluetooth.
+A native macOS companion for the **Sennheiser MOMENTUM 4 Wireless**. Its design follows Sennheiser's own Smart Control app (light grey ground and white cards, Sennheiser blue, line icons, the noise control wave, a vertical-slider equalizer), redrawn for the Mac. Written in Rust (egui), it talks to the headphones directly over Bluetooth.
 
 > **Unofficial, non-certified app.** Not made, affiliated with, endorsed or certified by Sennheiser or Sonova. "Sennheiser" and "MOMENTUM" are trademarks of Sennheiser electronic SE & Co. KG. Use at your own risk.
 
-| Controls | Sound | Settings |
+| My headphones | Equalizer | Settings |
 |---|---|---|
-| ![](docs/screenshots/controls-light.png) | ![](docs/screenshots/sound-light.png) | ![](docs/screenshots/settings-light.png) |
+| ![](docs/screenshots/controls-light.png) | ![](docs/screenshots/sound-dark.png) | ![](docs/screenshots/settings-light.png) |
 
 | Dark mode | Menu bar panel |
 |---|---|
-| ![](docs/screenshots/controls-dark.png) | ![](docs/screenshots/menu-panel-light.png) |
+| ![](docs/screenshots/controls-dark.png) | ![](docs/screenshots/menu-panel-dark.png) |
 
 ## Features
 
@@ -28,7 +28,7 @@ A native macOS companion for the **Sennheiser MOMENTUM 4 Wireless**, in the spir
 
 ## Install
 
-Download `Momentum-App-1.0.0.dmg`, open it and drag *Momentum App* onto *Applications*. The app is not signed by an identified Apple developer: on first launch, use *System Settings > Privacy & Security > Open Anyway*. Allow Bluetooth access when asked.
+Download `Momentum-App-1.0.1.dmg`, open it and drag *Momentum App* onto *Applications*. The app is not signed by an identified Apple developer: on first launch, use *System Settings > Privacy & Security > Open Anyway*. Allow Bluetooth access when asked.
 
 Connect the headphones to the Mac as an audio device first (System Settings > Bluetooth), then pick them in the app. The headphones accept two control apps at a time; if the app keeps waiting, close Smart Control on your phone.
 
@@ -58,4 +58,4 @@ The command numbers come from the community's reverse engineering of the MOMENTU
 
 ## Licence
 
-GPL-3.0-or-later. Poppins font: SIL Open Font License 1.1.
+GPL-3.0-or-later. Inter font (Rasmus Andersson): SIL Open Font License 1.1.

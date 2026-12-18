@@ -3,7 +3,7 @@
 use std::path::PathBuf;
 
 use egui::{
-    Align2, Color32, CornerRadius, Key, Painter, Pos2, Rect, ScrollArea, Sense, Stroke, StrokeKind,
+    Align2, Color32, CornerRadius, Key, Painter, Rect, ScrollArea, Sense, Stroke, StrokeKind,
     Ui, UiBuilder, ViewportCommand, pos2, vec2,
 };
 use momentum_bt::PairedDevice;
@@ -293,7 +293,7 @@ impl MomentumApp {
         let tag_w = widgets::chip_width(p, tag) - 8.0;
         if screen.width() > 700.0 {
             let tr = Rect::from_min_size(pos2(name_r.right() + 10.0, y - 11.0), vec2(tag_w, 22.0));
-            p.rect_filled(tr, CornerRadius::same(11), pl.surface_hi);
+            p.rect_filled(tr, CornerRadius::same(4), pl.surface_hi);
             fit_text(
                 p,
                 tr.center(),
@@ -318,7 +318,7 @@ impl MomentumApp {
         let resp = widgets::hit(ui, r, "device-chip", true);
         p.rect(
             r,
-            CornerRadius::same(19),
+            CornerRadius::same(6),
             if resp.hovered() {
                 pl.surface_hi
             } else {
@@ -348,18 +348,46 @@ impl MomentumApp {
         }
     }
 
+    /// Text tabs with a blue underline, as Sennheiser's app marks the current page.
     fn tabs(&mut self, ui: &Ui, p: &Painter, screen: Rect) {
-        let w = 420.0f32.min(screen.width() - 48.0);
-        let r = Rect::from_center_size(
-            pos2(
-                screen.center().x,
-                screen.top() + HEADER_H + TABS_H / 2.0 - 4.0,
-            ),
-            vec2(w, 42.0),
-        );
+        let pl = pal();
         let labels = [t(T::TabControls), t(T::TabSound), t(T::TabSettings)];
-        if let Some(i) = widgets::segmented(ui, p, r, &labels, self.tab.index(), "tabs") {
-            self.tab = Tab::ALL[i];
+        let font = theme::medium(15.0);
+        let widths: Vec<f32> = labels
+            .iter()
+            .map(|l| p.layout_no_wrap(l.to_string(), font.clone(), pl.text).size().x + 36.0)
+            .collect();
+        let total: f32 = widths.iter().sum();
+        let y = screen.top() + HEADER_H + TABS_H / 2.0 - 6.0;
+        let mut x = screen.center().x - total / 2.0;
+        p.hline(
+            screen.left()..=screen.right(),
+            screen.top() + HEADER_H + TABS_H - 8.0,
+            Stroke::new(1.0, pl.stroke),
+        );
+        for (i, (label, w)) in labels.iter().zip(&widths).enumerate() {
+            let r = Rect::from_min_size(pos2(x, y - 18.0), vec2(*w, 36.0));
+            let resp = widgets::hit(ui, r, ("tab", i), true);
+            let current = self.tab.index() == i;
+            let color = if current {
+                pl.text
+            } else if resp.hovered() {
+                pl.accent
+            } else {
+                pl.text_dim
+            };
+            fit_text(p, r.center(), Align2::CENTER_CENTER, label, font.clone(), *w, color);
+            if current {
+                let ul = Rect::from_min_size(
+                    pos2(r.left() + 14.0, screen.top() + HEADER_H + TABS_H - 9.5),
+                    vec2(r.width() - 28.0, 3.0),
+                );
+                p.rect_filled(ul, CornerRadius::same(1), pl.accent);
+            }
+            if resp.clicked() {
+                self.tab = Tab::ALL[i];
+            }
+            x += w;
         }
     }
 
@@ -393,7 +421,7 @@ impl MomentumApp {
         }
         p.rect(
             r,
-            CornerRadius::same(24),
+            CornerRadius::same(12),
             pl.surface,
             Stroke::new(1.0, pl.stroke),
             StrokeKind::Inside,
@@ -753,9 +781,14 @@ impl MomentumApp {
     ) {
         let h = self.content_h[slot].max(area.height());
         ui.scope_builder(UiBuilder::new().max_rect(area), |ui| {
-            ScrollArea::vertical()
+            let mut area = ScrollArea::vertical()
                 .id_salt(("page", slot))
-                .auto_shrink([false; 2])
+                .auto_shrink([false; 2]);
+            // Visual checks: `MOMENTUM_SCROLL=<points>` shows the lower part of a page.
+            if let Some(v) = std::env::var("MOMENTUM_SCROLL").ok().and_then(|v| v.parse::<f32>().ok()) {
+                area = area.vertical_scroll_offset(v);
+            }
+            area
                 .show(ui, |ui| {
                     let (rect, _) =
                         ui.allocate_exact_size(vec2(ui.available_width(), h), Sense::hover());
@@ -973,18 +1006,9 @@ impl eframe::App for MomentumApp {
     }
 }
 
-/// A small status pill (used on cards).
-pub fn pill(p: &Painter, pos: Pos2, text: &str, fg: Color32, bg: Color32) -> Rect {
-    let g = p.layout_no_wrap(text.to_string(), theme::medium(12.0), fg);
-    let r = Rect::from_min_size(pos, g.size() + vec2(20.0, 8.0));
-    p.rect_filled(r, CornerRadius::same((r.height() / 2.0) as u8), bg);
-    p.galley(r.center() - g.size() / 2.0, g, fg);
-    r
-}
-
-/// Menu bar panel accent (the window's copper accent).
+/// Menu bar panel accent (the window's blue).
 pub const MENU_ACCENT: crate::menubar::Accent =
-    crate::menubar::Accent(0xB8 as f64 / 255.0, 0x6B as f64 / 255.0, 0x3E as f64 / 255.0);
+    crate::menubar::Accent(0x0A as f64 / 255.0, 0x8C as f64 / 255.0, 0xD8 as f64 / 255.0);
 
 /// Panel actions.
 const ACT_ADAPTIVE: u32 = 1;

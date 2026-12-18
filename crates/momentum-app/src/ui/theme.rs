@@ -1,5 +1,6 @@
-//! Colours and fonts. Light first: warm grey ground, white cards, and one copper accent
-//! (the MOMENTUM 4's own metal trim) for everything that is "on".
+//! Colours and fonts, after Sennheiser's own app: a pale grey ground and white cards (near
+//! black and graphite in dark mode), one bright blue for everything that is "on", and a
+//! neutral grotesque typeface (Inter).
 
 use std::cell::Cell;
 use std::sync::Arc;
@@ -30,40 +31,40 @@ pub struct Palette {
 
 pub const LIGHT: Palette = Palette {
     dark: false,
-    bg: Color32::from_rgb(0xF4, 0xF3, 0xF1),
+    bg: Color32::from_rgb(0xEE, 0xEE, 0xEF),
     surface: Color32::from_rgb(0xFF, 0xFF, 0xFF),
-    surface_hi: Color32::from_rgb(0xEF, 0xED, 0xEA),
-    stroke: Color32::from_rgb(0xE4, 0xE1, 0xDC),
-    text: Color32::from_rgb(0x14, 0x13, 0x12),
-    text_dim: Color32::from_rgb(0x5F, 0x5B, 0x56),
-    text_faint: Color32::from_rgb(0x9C, 0x97, 0x8F),
-    accent: Color32::from_rgb(0xB0, 0x65, 0x3A),
-    accent_soft: Color32::from_rgb(0xF6, 0xE9, 0xE0),
+    surface_hi: Color32::from_rgb(0xF2, 0xF2, 0xF3),
+    stroke: Color32::from_rgb(0xDF, 0xDF, 0xE2),
+    text: Color32::from_rgb(0x14, 0x14, 0x15),
+    text_dim: Color32::from_rgb(0x6E, 0x6E, 0x73),
+    text_faint: Color32::from_rgb(0xA1, 0xA1, 0xA6),
+    accent: Color32::from_rgb(0x0A, 0x8C, 0xD8),
+    accent_soft: Color32::from_rgb(0xE3, 0xF1, 0xFA),
     on_accent: Color32::WHITE,
-    good: Color32::from_rgb(0x16, 0xA3, 0x5A),
+    good: Color32::from_rgb(0x2F, 0xA8, 0x5A),
     warn: Color32::from_rgb(0xE2, 0x9B, 0x00),
     overlay: Color32::from_rgba_premultiplied(8, 12, 20, 110),
-    product: Color32::from_rgb(0x1F, 0x1E, 0x1D),
-    product_hi: Color32::from_rgb(0x3A, 0x38, 0x35),
+    product: Color32::from_rgb(0x1C, 0x1C, 0x1E),
+    product_hi: Color32::from_rgb(0x3C, 0x3C, 0x40),
 };
 
 pub const DARK: Palette = Palette {
     dark: true,
-    bg: Color32::from_rgb(0x0E, 0x0D, 0x0C),
-    surface: Color32::from_rgb(0x18, 0x17, 0x15),
-    surface_hi: Color32::from_rgb(0x22, 0x20, 0x1E),
-    stroke: Color32::from_rgb(0x2C, 0x2A, 0x27),
-    text: Color32::from_rgb(0xF3, 0xF1, 0xEE),
-    text_dim: Color32::from_rgb(0xAB, 0xA5, 0x9D),
-    text_faint: Color32::from_rgb(0x6F, 0x6A, 0x63),
-    accent: Color32::from_rgb(0xD0, 0x8A, 0x5C),
-    accent_soft: Color32::from_rgb(0x33, 0x24, 0x1B),
+    bg: Color32::from_rgb(0x0B, 0x0B, 0x0C),
+    surface: Color32::from_rgb(0x1C, 0x1C, 0x1E),
+    surface_hi: Color32::from_rgb(0x27, 0x27, 0x2A),
+    stroke: Color32::from_rgb(0x31, 0x31, 0x35),
+    text: Color32::from_rgb(0xF2, 0xF2, 0xF3),
+    text_dim: Color32::from_rgb(0xA0, 0xA0, 0xA6),
+    text_faint: Color32::from_rgb(0x6B, 0x6B, 0x70),
+    accent: Color32::from_rgb(0x1E, 0x9B, 0xE8),
+    accent_soft: Color32::from_rgb(0x10, 0x2A, 0x3B),
     on_accent: Color32::WHITE,
-    good: Color32::from_rgb(0x2E, 0xC2, 0x70),
+    good: Color32::from_rgb(0x34, 0xC7, 0x59),
     warn: Color32::from_rgb(0xF0, 0xB0, 0x2A),
     overlay: Color32::from_rgba_premultiplied(0, 0, 0, 150),
-    product: Color32::from_rgb(0x3A, 0x38, 0x36),
-    product_hi: Color32::from_rgb(0x55, 0x52, 0x4E),
+    product: Color32::from_rgb(0x3A, 0x3A, 0x3D),
+    product_hi: Color32::from_rgb(0x5A, 0x5A, 0x5F),
 };
 
 thread_local! {
@@ -79,9 +80,10 @@ pub fn pal() -> Palette {
     CURRENT.with(|c| c.get())
 }
 
-const REGULAR_TTF: &[u8] = include_bytes!("../../assets/fonts/Poppins-Regular.ttf");
-const MEDIUM_TTF: &[u8] = include_bytes!("../../assets/fonts/Poppins-Medium.ttf");
-const SEMIBOLD_TTF: &[u8] = include_bytes!("../../assets/fonts/Poppins-SemiBold.ttf");
+const REGULAR_TTF: &[u8] = include_bytes!("../../assets/fonts/Inter-Regular.ttf");
+const MEDIUM_TTF: &[u8] = include_bytes!("../../assets/fonts/Inter-Medium.ttf");
+const SEMIBOLD_TTF: &[u8] = include_bytes!("../../assets/fonts/Inter-SemiBold.ttf");
+const BOLD_TTF: &[u8] = include_bytes!("../../assets/fonts/Inter-Bold.ttf");
 
 pub fn install_fonts(ctx: &egui::Context) {
     let mut fonts = FontDefinitions::default();
@@ -89,6 +91,7 @@ pub fn install_fonts(ctx: &egui::Context) {
         ("pp-regular", REGULAR_TTF),
         ("pp-medium", MEDIUM_TTF),
         ("pp-semibold", SEMIBOLD_TTF),
+        ("pp-bold", BOLD_TTF),
     ] {
         fonts
             .font_data
@@ -101,7 +104,7 @@ pub fn install_fonts(ctx: &egui::Context) {
     proportional.insert(0, "pp-regular".into());
     // egui's own fonts stay as fallbacks (symbols, other scripts).
     let fallbacks: Vec<String> = proportional.iter().skip(1).cloned().collect();
-    for (family, face) in [("medium", "pp-medium"), ("semibold", "pp-semibold")] {
+    for (family, face) in [("medium", "pp-medium"), ("semibold", "pp-semibold"), ("bold", "pp-bold")] {
         let mut list = vec![face.to_string()];
         list.extend(fallbacks.iter().cloned());
         fonts.families.insert(FontFamily::Name(family.into()), list);
@@ -119,4 +122,8 @@ pub fn medium(size: f32) -> FontId {
 
 pub fn semibold(size: f32) -> FontId {
     FontId::new(size, FontFamily::Name("semibold".into()))
+}
+
+pub fn bold(size: f32) -> FontId {
+    FontId::new(size, FontFamily::Name("bold".into()))
 }

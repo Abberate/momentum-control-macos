@@ -88,11 +88,14 @@ pub fn paragraph_height(p: &Painter, width: f32, text: &str, font: FontId) -> f3
         .y
 }
 
+/// Corner radius of cards (Sennheiser's cards are only slightly rounded).
+pub const CARD_R: u8 = 10;
+
 pub fn card(p: &Painter, r: Rect) {
     let pl = pal();
     p.rect(
         r,
-        CornerRadius::same(22),
+        CornerRadius::same(CARD_R),
         pl.surface,
         Stroke::new(
             1.0,
@@ -106,16 +109,40 @@ pub fn card(p: &Painter, r: Rect) {
     );
 }
 
-pub fn section_title(p: &Painter, pos: Pos2, text: &str, max_w: f32) -> Rect {
+/// Card heading as in Smart Control: a line icon, a title and a grey subtitle.
+/// `icon` draws into the given centre and size. Returns the y below the subtitle.
+pub fn card_header(
+    p: &Painter,
+    pos: Pos2,
+    w: f32,
+    icon: fn(&Painter, Pos2, f32, Color32),
+    title: &str,
+    subtitle: &str,
+) -> f32 {
+    let pl = pal();
+    icon(p, pos + vec2(10.0, 11.0), 20.0, pl.text);
     fit_text(
         p,
-        pos,
+        pos + vec2(32.0, 0.0),
         Align2::LEFT_TOP,
-        text,
-        theme::semibold(17.0),
-        max_w,
-        pal().text,
-    )
+        title,
+        theme::medium(17.0),
+        w - 32.0,
+        pl.text,
+    );
+    if subtitle.is_empty() {
+        return pos.y + 26.0;
+    }
+    fit_text(
+        p,
+        pos + vec2(32.0, 25.0),
+        Align2::LEFT_TOP,
+        subtitle,
+        theme::regular(13.0),
+        w - 32.0,
+        pl.text_dim,
+    );
+    pos.y + 46.0
 }
 
 /// Clickable area with a pointer cursor (and nothing when `enabled` is false).
@@ -163,7 +190,7 @@ pub fn button(ui: &Ui, p: &Painter, r: Rect, label: &str, kind: ButtonKind, enab
     let hovered = resp.hovered() && enabled;
     let (fill, fg) = match kind {
         ButtonKind::Primary => (pl.accent, pl.on_accent),
-        ButtonKind::Secondary => (pl.surface_hi, pl.text),
+        ButtonKind::Secondary => (pl.surface, pl.text),
         ButtonKind::Quiet => (Color32::TRANSPARENT, pl.accent),
         ButtonKind::Danger => (
             Color32::from_rgba_unmultiplied(0xE5, 0x48, 0x4D, 30),
@@ -187,7 +214,10 @@ pub fn button(ui: &Ui, p: &Painter, r: Rect, label: &str, kind: ButtonKind, enab
         fill
     };
     let fg = if enabled { fg } else { fg.gamma_multiply(0.45) };
-    p.rect_filled(r, CornerRadius::same((r.height() / 2.0) as u8), fill);
+    p.rect_filled(r, CornerRadius::same(5), fill);
+    if kind == ButtonKind::Secondary {
+        p.rect_stroke(r, CornerRadius::same(5), Stroke::new(1.0, pl.stroke), StrokeKind::Inside);
+    }
     fit_text(
         p,
         r.center(),
@@ -218,13 +248,7 @@ pub fn chip(
     } else {
         (pl.surface, pl.text, pl.stroke)
     };
-    p.rect(
-        r,
-        CornerRadius::same((r.height() / 2.0) as u8),
-        fill,
-        Stroke::new(1.0, stroke),
-        StrokeKind::Inside,
-    );
+    p.rect(r, CornerRadius::same(5), fill, Stroke::new(1.0, stroke), StrokeKind::Inside);
     fit_text(
         p,
         r.center(),
@@ -244,7 +268,8 @@ pub fn chip_width(p: &Painter, label: &str) -> f32 {
         + 30.0
 }
 
-/// Segmented control; returns the index clicked.
+/// Segmented control in Smart Control's style: plain labels, the chosen one on a solid
+/// blue block. Returns the index clicked.
 pub fn segmented(
     ui: &Ui,
     p: &Painter,
@@ -254,49 +279,26 @@ pub fn segmented(
     id: &str,
 ) -> Option<usize> {
     let pl = pal();
-    p.rect_filled(
-        r,
-        CornerRadius::same((r.height() / 2.0) as u8),
-        pl.surface_hi,
-    );
     let n = labels.len() as f32;
-    let w = (r.width() - 8.0) / n;
+    let w = r.width() / n;
     let mut out = None;
     for (i, label) in labels.iter().enumerate() {
-        let cell = Rect::from_min_size(
-            pos2(r.left() + 4.0 + i as f32 * w, r.top() + 4.0),
-            vec2(w, r.height() - 8.0),
-        );
+        let cell = Rect::from_min_size(pos2(r.left() + i as f32 * w, r.top()), vec2(w, r.height()));
         let resp = hit(ui, cell, (id, i), true);
-        if i == selected {
-            p.rect_filled(
-                cell,
-                CornerRadius::same((cell.height() / 2.0) as u8),
-                pl.surface,
-            );
-            if !pl.dark {
-                p.rect_stroke(
-                    cell,
-                    CornerRadius::same((cell.height() / 2.0) as u8),
-                    Stroke::new(1.0, pl.stroke),
-                    StrokeKind::Inside,
-                );
-            }
+        let chosen = i == selected;
+        if chosen {
+            p.rect_filled(cell.shrink2(vec2(2.0, 0.0)), CornerRadius::same(3), pl.accent);
         } else if resp.hovered() {
-            p.rect_filled(
-                cell,
-                CornerRadius::same((cell.height() / 2.0) as u8),
-                pl.surface.gamma_multiply(0.5),
-            );
+            p.rect_filled(cell.shrink2(vec2(2.0, 0.0)), CornerRadius::same(3), pl.surface_hi);
         }
-        let color = if i == selected { pl.text } else { pl.text_dim };
+        let color = if chosen { pl.on_accent } else { pl.text };
         fit_text(
             p,
             cell.center(),
             Align2::CENTER_CENTER,
             label,
-            theme::medium(13.5),
-            cell.width() - 14.0,
+            if chosen { theme::medium(14.0) } else { theme::regular(14.0) },
+            cell.width() - 12.0,
             color,
         );
         if resp.clicked() {
